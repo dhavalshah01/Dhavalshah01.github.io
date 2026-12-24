@@ -650,13 +650,19 @@
             border: 1px solid var(--border);
         }
 
-        /* ===== YouTube Series ===== */
+        /* ===== YouTube ===== */
         #youtube-series {
             background: var(--off-white);
         }
+        #youtube-series .section-header .section-subtitle {
+            margin-inline: auto;
+        }
+        #youtube-series .section-header .yt-watch {
+            margin-top: 12px;
+        }
         .yt-series-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
             gap: 16px;
         }
         .yt-card {
@@ -676,6 +682,24 @@
             box-shadow: var(--shadow);
             border-color: var(--primary);
         }
+        .yt-featured-card {
+            flex-direction: column;
+            gap: 12px;
+        }
+        .yt-featured-card img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+        }
+        .yt-series-heading {
+            margin: 36px 0 16px;
+        }
+        .yt-series-heading h3 {
+            font-size: 1.25rem;
+            color: var(--dark);
+        }
         .yt-num {
             min-width: 36px;
             height: 36px;
@@ -692,6 +716,7 @@
         .yt-info {
             flex: 1;
         }
+        .yt-info h3,
         .yt-info h4 {
             font-size: 0.88rem;
             font-weight: 600;
@@ -976,8 +1001,13 @@
             background: #1e293b;
             border-color: #334155;
         }
-        body.dark-mode .yt-info h4 {
+        body.dark-mode .yt-info h3,
+        body.dark-mode .yt-info h4,
+        body.dark-mode .yt-series-heading h3 {
             color: #f1f5f9;
+        }
+        body.dark-mode .yt-watch {
+            color: var(--accent);
         }
         body.dark-mode #youtube-series {
             background: #0f172a;
@@ -1300,7 +1330,7 @@
                 padding: 0;
             }
             .navbar, .back-to-top, .theme-toggle, .hero-cta, .particles, .nav-toggle,
-            #contact, .footer, .project-link { display: none !important; }
+            #contact, .footer, .project-link, .yt-featured-card img { display: none !important; }
             .hero {
                 min-height: auto !important;
                 padding: 20px 0 !important;
@@ -1794,12 +1824,40 @@
     </div>
 </section>
 
-<!-- YouTube Series Section -->
+<!-- YouTube Section -->
 <section id="youtube-series">
     <div class="section-container">
         <div class="section-header reveal">
-            <div class="section-label"><i class="fab fa-youtube"></i> Video Series</div>
-            <h2 class="section-title">Contoso AI Paints — <span class="accent">Build Series</span></h2>
+            <div class="section-label"><i class="fab fa-youtube" aria-hidden="true"></i> YouTube</div>
+            <h2 class="section-title">Featured <span class="accent">Videos</span></h2>
+            <p class="section-subtitle">Hands-on demos on building agents, working with Copilot, and governing AI on Azure.</p>
+            <a href="https://www.youtube.com/@DhavalShah01/videos" target="_blank" rel="noopener noreferrer" class="yt-watch"><i class="fab fa-youtube" aria-hidden="true"></i> Browse all videos on YouTube</a>
+        </div>
+        <div class="yt-series-grid">
+            <a href="https://www.youtube.com/watch?v=2sEPH8AlAk0" target="_blank" rel="noopener noreferrer" class="yt-card yt-featured-card reveal">
+                <img src="https://i.ytimg.com/vi/2sEPH8AlAk0/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy">
+                <div class="yt-info">
+                    <h3>Agents Toolkit vs Agent Builder vs Copilot Studio</h3>
+                    <span class="yt-watch"><i class="fab fa-youtube" aria-hidden="true"></i> Watch on YouTube</span>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=D7i0EY1CIcE" target="_blank" rel="noopener noreferrer" class="yt-card yt-featured-card reveal">
+                <img src="https://i.ytimg.com/vi/D7i0EY1CIcE/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy">
+                <div class="yt-info">
+                    <h3>Copilot Cowork: Build, Test and Fix a Real App</h3>
+                    <span class="yt-watch"><i class="fab fa-youtube" aria-hidden="true"></i> Watch on YouTube</span>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=QZxKRO5i60Y" target="_blank" rel="noopener noreferrer" class="yt-card yt-featured-card reveal">
+                <img src="https://i.ytimg.com/vi/QZxKRO5i60Y/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy">
+                <div class="yt-info">
+                    <h3>Build a Governed AI Gateway on Azure: APIM + Azure OpenAI</h3>
+                    <span class="yt-watch"><i class="fab fa-youtube" aria-hidden="true"></i> Watch on YouTube</span>
+                </div>
+            </a>
+        </div>
+        <div class="yt-series-heading reveal">
+            <h3>Contoso AI Paints &mdash; Build Series</h3>
             <p class="section-subtitle">A 6-part end-to-end walkthrough: from Azure Functions scaffolding to a live RAG agent in Azure AI Foundry.</p>
         </div>
         <div class="yt-series-grid">
